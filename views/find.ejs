@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - Find Stock</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+  <nav>
+	<div class="brand">
+	  <span>🗿</span>
+	  <span>StockSys</span>
+	</div>
+	<div class="user-area">
+	  <span class="user-name"><%= user.displayName || user.username %></span>
+	  <a href="/dashboard" class="btn-other">Dashboard</a>
+	  <a href="/logout" class="btn-logout">Logout</a>
+	</div>
+  </nav>
+
+  <main>
+	<div class="panel">
+	  <h2>Find Stock</h2>
+	  <form action="/find" method="GET" class="search-form">
+		<label for="name">Stock name</label>
+		<input type="text" id="name" name="name" value="<%= search || '' %>" placeholder="Enter stock name">
+		<button type="submit">Search</button>
+	  </form>
+
+	  <h3>Results (<%= nStock %>)</h3>
+	  <% if (stock.length === 0) { %>
+		<p>No stock found.</p>
+	  <% } else { %>
+		<ul>
+		  <% for (const item of stock) { %>
+			<li>
+			  <span>
+				<a href="/details?_id=<%= item._id %>"><strong><%= item.name %></strong></a>
+				<br>
+				Stock ID: <%= item.stockid %> | Price: <%= item.price %> | Quantity: <%= item.quantity %>
+			  </span>
+			</li>
+		  <% } %>
+		</ul>
+	  <% } %>
+	</div>
+  </main>
+</body>
+</html>

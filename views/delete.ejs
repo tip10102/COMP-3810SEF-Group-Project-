@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - Delete Stock</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+  <nav>
+	<div class="brand">
+	  <span>🗿</span>
+	  <span>StockSys</span>
+	</div>
+	<div class="user-area">
+	  <span class="user-name"><%= user.displayName || user.username %></span>
+	  <a href="/dashboard" class="btn-other">Dashboard</a>
+	  <a href="/logout" class="btn-logout">Logout</a>
+	</div>
+  </nav>
+<body class="dashboard-page">
+  <main>
+	<div class="panel">
+	  <h2>Delete Stock</h2>
+	  <% if (stock.length === 0) { %>
+		<p>No stock items found.</p>
+	  <% } else { %>
+		<ul>
+		  <% for (const item of stock) { %>
+			<li>
+			  <strong><%= item.stockid %></strong> - <%= item.name %>
+			  <span>Price: <%= item.price %>, Quantity: <%= item.quantity %></span>
+			  <form action="/delete" method="POST" style="display:inline;">
+				<input type="hidden" name="_id" value="<%= item._id %>">
+				<button type="submit" onclick="return confirm('Delete this stock item?');">Delete</button>
+			  </form>
+			</li>
+		  <% } %>
+		</ul>
+	  <% } %>
+	  <a href="/dashboard">Back to dashboard</a>
+	</div>
+  </main>
+</body>
+</html>

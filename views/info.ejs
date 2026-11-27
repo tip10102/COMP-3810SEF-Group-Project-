@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - System Info</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+  <nav>
+    <div class="brand">
+      <span>🗿</span>
+      <span>StockSys</span>
+    </div>
+    <div class="user-area">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <span class="user-name"><%= user.displayName || user.username %></span>
+      <% } %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="panel">
+      <h2>System Message</h2>
+      <p><%= message %></p>
+      <div style="margin-top: 20px;">
+        <a href="/list">Back to Stock List</a> | 
+        <a href="/dashboard">Back to Dashboard</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

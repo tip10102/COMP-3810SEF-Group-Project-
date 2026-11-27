@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - </title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+	<nav>
+	<div class="brand">
+	  <span>🗿</span>
+	  <span>StockSys</span>
+	</div>
+	<div class="user-area">
+	  <span class="user-name"><%= user.displayName || user.username %></span>
+	  <a href="/dashboard" class="btn-other">Dashboard</a>
+	  <a href="/logout" class="btn-logout">Logout</a>
+	</div>
+  </nav>
+  <main>
+	<div class="panel">
+			<H2>stock (<%= nStock %>)</H2>
+		    <ul>
+		        <% for (var s of stock) { %>
+				<li>
+					Stock ID: <a href="/details?_id=<%= s._id %>"><%= s.stockid %></a>
+					<% if (user && user.role === 'admin') { %>
+					<a href="/edit?_id=<%= s._id %>">Edit</a>
+					<form action="/delete" method="POST" style="display:inline;">
+						<input type="hidden" name="_id" value="<%= s._id %>">
+						<button type="submit" onclick="return confirm('Delete this stock item?');">Delete</button>
+					</form>
+					<% } %>
+				</li>
+		        <% } %>
+		    </ul>
+			</div>
+			</main>
+		</body>
+	</html>

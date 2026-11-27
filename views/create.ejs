@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - </title>
+  <link rel="stylesheet" href="/style.css">
+    <% if (error) { %>
+    <script>
+      alert(<%- JSON.stringify(error) %>);
+    </script>
+  <% } %>
+</head>
+<body class="dashboard-page">
+  <nav>
+	<div class="brand">
+	  <span>🗿</span>
+	  <span>StockSys</span>
+	</div>
+	<div class="user-area">
+	  <span class="user-name"><%= user.displayName || user.username %></span>
+	  <a href="/dashboard" class="btn-other">Dashboard</a>
+	  <a href="/logout" class="btn-logout">Logout</a>
+	</div>
+  </nav>
+    <main>
+      <div class="panel">
+        <H1>Welcome, <%= user.displayName %></H1>
+        <hr/>
+        <form action="/create" method="POST" enctype="multipart/form-data">
+            Name: <input name="name"  /><br>
+            Price: <input name="price"  /><br>
+            Quantity: <input name="quantity"  /><br>
+            <input type="submit" value="create">    
+        </form>
+      </div>
+    </main>
+    </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - </title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+
+  <nav>
+    <div class="brand">
+      <span>🗿</span>
+      <span>StockSys </span>
+    </div>
+
+    <div class="user-area">
+      <div class="user-info">
+        <span class="user-name"><%= user.displayName || user.username %></span>
+        <% if (user.role === 'admin') { %>
+        <span style="background:#fef08a; color:#854d0e; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:bold;">Admin</span>
+        <% } else { %>
+        <span style="background:#e2e8f0; color:#475569; padding:2px 8px; border-radius:4px; font-size:12px;">Staff</span>
+        <% } %>
+</div>
+      
+      <a href="/find">View Stock</a>
+      <a href="/list">Stock List</a>
+
+        <a href="/create">Add Stock</a>
+        <a href="/edit">Edit Stock</a>
+        <a href="/delete">Delete Stock</a>
+	<a href="/logout" class="btn-logout">Logout</a>
+	
+    </div>
+  </nav>
+
+<main>
+  <div class="panel">
+    <h2>stockXASDAS</h2>
+    <% if (user.role === 'admin') { %>
+      <p style="color: green;">✅ You are an administrator with full permissions for Insert, Update, Delete, and Select operations.</p>
+    <% } else { %>
+      <p style="color: orange;"> You are a regular employee and can only view (SELECT) inventory data.</p>
+    <% } %>
+  </div>
+
+  <% if (user.role === 'admin') { %>
+  <div class="panel" style="margin-top: 20px;">
+    <h2>Manage Users (<%= users.length %>)</h2>
+    <ul>
+      <% for (const u of users) { %>
+        <li>
+          <div>
+            <strong><%= u.displayName || u.username || 'Google User' %></strong>
+            <% if (u.username) { %><span>(@<%= u.username %>)</span><% } %>
+            <% if (u.email) { %><span> - <%= u.email %></span><% } %>
+            <span style="margin-left:8px; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:bold; background:<%= u.role === 'admin' ? '#fef08a' : '#e2e8f0' %>; color:<%= u.role === 'admin' ? '#854d0e' : '#475569' %>;">
+              <%= u.role %>
+            </span>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center;">
+            <% if (String(u._id) === String(user._id)) { %>
+              <span style="font-size:13px; color:#64748b;">(Current Account)</span>
+            <% } else { %>
+              <form action="/users/<%= u._id %>/role" method="POST" style="display:inline-flex; gap:6px; align-items:center; background:transparent; border:0; padding:0;">
+                <select name="role" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px;">
+                  <option value="staff" <%= u.role === 'staff' ? 'selected' : '' %>>staff</option>
+                  <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>admin</option>
+                </select>
+                <button type="submit" style="background:#4328b8;">Save</button>
+              </form>
+
+              <form action="/users/<%= u._id %>/delete" method="POST" onsubmit="return confirm('Delete this user account?');">
+                <button type="submit">Delete</button>
+              </form>
+            <% } %>
+          </div>
+        </li>
+      <% } %>
+    </ul>
+  </div>
+  <% } %>
+</main>
+
+</body>
+</html>

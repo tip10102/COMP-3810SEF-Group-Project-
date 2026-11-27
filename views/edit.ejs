@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - </title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+	<nav>
+	<div class="brand">
+	  <span>🗿</span>
+	  <span>StockSys</span>
+	</div>
+	<div class="user-area">
+	  <span class="user-name"><%= user.displayName || user.username %></span>
+	  <a href="/dashboard">Dashboard</a>
+	  <a href="/logout" class="btn-logout">Logout</a>
+	</div>
+  	</nav>
+	<main>
+		   <div><form action="/update" method="POST" enctype="multipart/form-data">
+		        Stock ID: <input name="stockid" value="<%= stock.stockid %>"><br>
+				Name: <input name="name" value="<%= stock.name %>" /><br>
+				Price: <input name="price" value="<%= stock.price %>" /><br>
+				Quantity: <input name="quantity" value="<%= stock.quantity %>" /><br>
+				<input type="hidden" name="_id" value="<%= stock._id %>">
+		        <input type="submit" value="update">  
+		    </form>
+			</div>
+			</main>
+		</body>
+	</html>

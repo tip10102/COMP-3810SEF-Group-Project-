@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSys - Manage Users</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+
+  <nav>
+    <div class="brand">
+      <span>🗿</span>
+      <span>StockSys</span>
+    </div>
+    <div class="user-area">
+      <span class="user-name"><%= user.displayName || user.username %></span>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="panel">
+      <h2>Manage Users (<%= users.length %>)</h2>
+      <p>Assign Admin or Staff roles to system accounts.</p>
+
+      <% if (users.length === 0) { %>
+        <p>No users found.</p>
+      <% } else { %>
+        <ul>
+          <% for (const u of users) { %>
+            <li>
+              <div>
+                <strong><%= u.displayName || u.username || 'Google User' %></strong>
+                <% if (u.username) { %>
+                  <span>(@<%= u.username %>)</span>
+                <% } %>
+                <% if (u.email) { %>
+                  <span> - <%= u.email %></span>
+                <% } %>
+                <span style="margin-left:8px; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:bold; background:<%= u.role === 'admin' ? '#fef08a' : '#e2e8f0' %>; color:<%= u.role === 'admin' ? '#854d0e' : '#475569' %>;">
+                  <%= u.role %>
+                </span>
+              </div>
+
+              <div style="display:flex; gap:8px; align-items:center;">
+                <% if (String(u._id) === String(user._id)) { %>
+                  <span style="font-size:13px; color:#64748b;">(Current Account)</span>
+                <% } else { %>
+                  <form action="/users/<%= u._id %>/role" method="POST" style="display:inline-flex; gap:6px; align-items:center; background:transparent; border:0; padding:0;">
+                    <select name="role" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px;">
+                      <option value="staff" <%= u.role === 'staff' ? 'selected' : '' %>>staff</option>
+                      <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>admin</option>
+                    </select>
+                    <button type="submit" style="background:#4328b8;">Save</button>
+                  </form>
+
+                  <form action="/users/<%= u._id %>/delete" method="POST" onsubmit="return confirm('Delete this user account?');">
+                    <button type="submit">Delete</button>
+                  </form>
+                <% } %>
+              </div>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+
+      <div style="margin-top: 16px;">
+        <a href="/dashboard">Back to dashboard</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
