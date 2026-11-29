@@ -1,7 +1,7 @@
 # COMP 3810SEF Group Project 
 
 ## 1. Project Info
-* *Project Name:* unknown!!!
+* *Project Name:* Stock System
 * *Description:* This is a server-side application designed to manage inventory. It provides a secure login system (Local & Google OAuth) and allows authorized users to perform CRUD (Create, Read, Update, Delete) operations on stock items. It also provides RESTful APIs for external data manipulation.
 
 ## 2. Group Info
