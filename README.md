@@ -77,4 +77,4 @@
 * *Delete:*
     1. Click *"Delete Stock"* on the nav bar (or the red button in List view).
     2. Find the item and click the red *"Delete"* button.
-    3. A confirma…
+    3. A confirmation prompt will appear, then click the confirm button to delete the stock.
