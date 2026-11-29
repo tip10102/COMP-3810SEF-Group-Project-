@@ -7,7 +7,7 @@
 ## 2. Group Info
 * *Group No.:* 88
 * *Group Members & Workload Division:*
-    * Jason ([SID]) - Auth & OAuth
+    * Jason (14461208) - Auth & OAuth
     * Stephen ([SID]) - README & Documentation
     * Lucas ([SID]) - CRUD Web Pages
     * Hanson (13329470) - CRUD Web Pages
@@ -38,12 +38,15 @@
 * *How to Signup (Create Account):*
     1. On the Login page, click the *"Signup"* link at the bottom.
     2. Enter your desired Name (username) and Password.
-    3. Click the blue *"Create Account"* button.
+    3. Click the *"Create Account"* button.
     4. Once successful, you will be redirected to the Login page.
+       ##if the username is already taken, it will show the error message to let user to pick another username##
 * *How to Login:*
     1. Navigate to http://localhost:25545/.
-    2. *Local Login:* Enter your Name (username) and Password. Click the blue *"Login"* button.
+    2. *Local Login:* Enter your Name (username) and Password. Click the *"Login"* button.
     3. *OAuth Login:* Click the *"Continue with Google"* button to login using your Google account.
+       ##if user used a non-registered account, it will show the error message 'Username not found; please register first！'##
+       ##if user typed a wrong password for the account, it will show the error message 'Incorrect password, please try again!'##
 * *How to Logout:*
     1. Click the red *"Logout"* button located at the top right corner of the navigation bar.
 
