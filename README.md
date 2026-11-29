@@ -11,7 +11,7 @@
     * Stephen ([SID]) - README & Documentation
     * Lucas ([SID]) - CRUD Web Pages
     * Hanson (13329470) - CRUD Web Pages
-    * Leon ([SID]) - RESTful API & CURL Testing
+    * Leon ([14294174]) - RESTful API & CURL Testing
     * Shing (14447030) - optimize codebase & database Dev
 ## 3. Project File Intro
 * *server.js*: The main entry point of the application. It sets up the Express server, connects to MongoDB, configures middleware (session, passport), and defines all the routes.
