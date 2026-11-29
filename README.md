@@ -78,3 +78,11 @@
     1. Click *"Delete Stock"* on the nav bar (or the red button in List view).
     2. Find the item and click the red *"Delete"* button.
     3. A confirmation prompt will appear, then click the confirm button to delete the stock.
+
+### 4.4 User Management (Admin Only)
+* Admins can manage user roles and accounts:
+
+    1. View Users: Displays the total user count along with each user's name, email, and the current role ('admin' or 'staff').
+    2. Update Role: Select a new role ('admin' or 'staff') from the dropdown menu next to the user and click *"Save"*.
+    3. Delete User: Click the red *"Delete"* button to remove a user account.
+    
