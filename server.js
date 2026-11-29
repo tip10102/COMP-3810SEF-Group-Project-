@@ -10,6 +10,7 @@ const multer = require('multer');
 const upload = multer();
 const app = express();
 const port = 25545;
+
 // mongodbURI, googleOAuth
 const uri = '';
 const GOOGLE_CLIENT_ID = '';
@@ -22,11 +23,10 @@ mongoose.connect(uri, {
   .then(() => console.log('MongoDB connected to stock_Sys'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
-// update model Schema 
+// update model User,Stock Schema 
 const User = require('./models/User');
 const Stock = require('./models/Stock');
 
-// recive information + View Engine + Session)
 app.use(express.urlencoded({ extended: true })); // read login/signup data
 app.use(express.json());
 app.set('view engine', 'ejs');
@@ -54,7 +54,6 @@ passport.use(new LocalStrategy(
   { usernameField: 'username', passwordField: 'password' },
   async (username, password, done) => {
     try {
-      // go to the database to find out that the user does it exist 
       const user = await User.findOne({ username: username });
       if (!user) {
         return done(null, false, { message: 'Username not found; please register first！' });
@@ -119,13 +118,13 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
         res.status(403).send('Insufficient permissions: Only Admin can do this action!');
     }
 
-    // ================= Routes =================
+    // ================= User login  =================
 
     app.get('/', (req, res) => {
         res.redirect(req.isAuthenticated() ? '/dashboard' : '/login');
     });
 
-    // show login page (error or success messages)
+    // show login page message
     app.get('/login', (req, res) => {
         res.render('login', { error: null, success: req.query.registered ? 'Registration successful! Please enter your username and password to log in.' : null });
     });
@@ -135,7 +134,6 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
         passport.authenticate('local', (err, user, info) => {
             if (err) return next(err);
             if (!user) {
-                // cannot find the user or wrong password -> stay in the login page and show error message
                 return res.render('login', { error: info.message, success: null });
             }
             req.logIn(user, (err) => {
@@ -150,37 +148,33 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
         res.render('signup', { error: null });
     });
 
-    // process signup request (MongoDB)
+    // process MongoDB signup request
     app.post('/signup', async (req, res) => {
         const { username, password } = req.body;
         try {
-            // check the username has/has not already been registered
             const existingUser = await User.findOne({ username: username });
             if (existingUser) {
                 return res.render('signup', { error: 'This username is already taken; please choose another one!' });
             }
-            // password hashing and save it in the database
             const hashedPassword = await bcrypt.hash(password, 10);
             await User.create({
                 username: username,
                 displayName: username,
                 password: hashedPassword
             });
-            // registered succeed and redirect to the login page
             res.redirect('/login?registered=1');
         } catch (err) {
             res.render('signup', { error: 'Registration failed. Please try again later.' });
         }
     });
 
-    // Google OAuth route
     app.get('/auth/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
     app.get('/auth/google/callback',
         passport.authenticate('google', { failureRedirect: '/login' }),
         (req, res) => res.redirect('/dashboard')
     );
 
-    // dashboard page and logout
+
     app.get('/dashboard', isLoggedIn, async (req, res, next) => {
         try {
             let users = [];
@@ -207,51 +201,14 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
     //}
 
 
-    // ================= Stock System Routes =================
+    // ================= Stock System setup =================
     app.set('view engine', 'ejs');
 
     const getRequestFields = (req) => {
         return req.fields || req.body || {};
     };
 
-     const handle_Create = async (req, res, next) => {
-        try {
-            const fields = getRequestFields(req);
-
-            const stockIds = await Stock.find({}).select('stockid').lean();
-            const nextStockId = stockIds.reduce((maxId, stock) => {
-                const stockId = Number(stock.stockid);
-                return Number.isInteger(stockId) && stockId > maxId ? stockId : maxId;
-            }, 0) + 1;
-            const name = String(fields.name || '').trim();
-            const existingStock = await Stock.findOne({ name }).lean();
-            if (existingStock) {
-                return res.status(409).render('create', {
-                    user: req.user,
-                    error: 'Have this stock, please check the name.。'
-                });
-            }
-
-            const stockData = {
-                stockid: nextStockId,
-                name,
-                price: Number(fields.price),
-                quantity: Number(fields.quantity)
-            };
-
-
-
-            await Stock.create(stockData);
-
-            res.redirect('/');
-        } catch (err) {
-            next(err);
-        }
-    };
-
-    const apiStockError = (res, status, message) => {
-        return res.status(status).json({ error: message });
-    };
+   //RESTful Api setup
 
     const getNextStockId = async () => {
         const stockIds = await Stock.find({}).select('stockid').lean();
@@ -260,6 +217,11 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
             return Number.isInteger(stockId) && stockId > maxId ? stockId : maxId;
         }, 0) + 1;
     };
+
+        const apiStockError = (res, status, message) => {
+        return res.status(status).json({ error: message });
+    };
+
 
     const apiListStocks = async (req, res, next) => {
      try {
@@ -353,6 +315,43 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
          next(err);
      }
  };
+
+//CRUD Control 
+
+  const handle_Create = async (req, res, next) => {
+        try {
+            const fields = getRequestFields(req);
+
+            const stockIds = await Stock.find({}).select('stockid').lean();
+            const nextStockId = stockIds.reduce((maxId, stock) => {
+                const stockId = Number(stock.stockid);
+                return Number.isInteger(stockId) && stockId > maxId ? stockId : maxId;
+            }, 0) + 1;
+            const name = String(fields.name || '').trim();
+            const existingStock = await Stock.findOne({ name }).lean();
+            if (existingStock) {
+                return res.status(409).render('create', {
+                    user: req.user,
+                    error: 'Have this stock, please check the name.。'
+                });
+            }
+
+            const stockData = {
+                stockid: nextStockId,
+                name,
+                price: Number(fields.price),
+                quantity: Number(fields.quantity)
+            };
+
+
+
+            await Stock.create(stockData);
+
+            res.redirect('/');
+        } catch (err) {
+            next(err);
+        }
+    };
 
     const handle_find = async (req, res, next) => {
         try {
@@ -506,6 +505,8 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
         }
     };
 
+
+    //Api location setup
      app.get('/api/stocks', apiListStocks);
     app.get('/api/stocks/:name', apiGetStock);
     app.post('/api/stocks/Create', apiCreateStock);
@@ -513,6 +514,7 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
     app.delete('/api/stocks/:name', apiDeleteStock);
 
 
+    //CRUD website control
     app.get('/create', isLoggedIn, (req, res) => {
         res.status(200).render('create', {
             user: req.user || 'demo',
@@ -559,7 +561,7 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
     
 // ================= Admin User Management Routes =================
 
-// 1. check all account（only Admin）
+// check all account
 app.get('/users', isLoggedIn, isAdmin, async (req, res, next) => {
     try {
         const users = await User.find({})
@@ -576,7 +578,7 @@ app.get('/users', isLoggedIn, isAdmin, async (req, res, next) => {
     }
 });
 
-// 2. change role（staff <-> admin）
+// change role
 app.post('/users/:id/role', isLoggedIn, isAdmin, async (req, res, next) => {
     try {
         const targetId = req.params.id;
@@ -600,7 +602,7 @@ app.post('/users/:id/role', isLoggedIn, isAdmin, async (req, res, next) => {
     }
 });
 
-// 3. delete account
+// delete account
 app.post('/users/:id/delete', isLoggedIn, isAdmin, async (req, res, next) => {
     try {
         const targetId = req.params.id;
