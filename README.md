@@ -42,6 +42,8 @@
     4. Once successful, you will be redirected to the Login page.
        
        ##if the username is already taken, it will show the error message to let user to pick another username##
+
+       ##We are using the password hashing function (bcrypt) for the security, so user's password will not show on our database (password hashed)##
 * *How to Login:*
     1. Navigate to http://localhost:25545/.
     2. *Local Login:* Enter your Name (username) and Password. Click the *"Login"* button.
