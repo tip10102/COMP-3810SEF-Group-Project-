@@ -48,6 +48,7 @@
     3. *OAuth Login:* Click the *"Continue with Google"* button to login using your Google account.
        
        ##if user used a non-registered account, it will show the error message 'Username not found; please register first！'##
+       
        ##if user typed a wrong password for the account, it will show the error message 'Incorrect password, please try again!'##
 * *How to Logout:*
     1. Click the red *"Logout"* button located at the top right corner of the navigation bar.
