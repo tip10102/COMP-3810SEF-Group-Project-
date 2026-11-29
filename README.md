@@ -5,7 +5,7 @@
 * *Description:* This is a server-side application designed to manage inventory. It provides a secure login system (Local & Google OAuth) and allows authorized users to perform CRUD (Create, Read, Update, Delete) operations on stock items. It also provides RESTful APIs for external data manipulation.
 
 ## 2. Group Info
-* *Group No.:* 88
+* *Group No.:* G080
 * *Group Members & Workload Division:*
     * Jason (14461208) - Auth & OAuth
     * Stephen ([SID]) - README & Documentation
