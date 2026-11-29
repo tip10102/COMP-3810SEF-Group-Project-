@@ -87,7 +87,7 @@
     3. Delete User: Click the red *"Delete"* button to remove a user account.
 
      
- ### 4.4 Restful CRUD function
+ ### 4.5 Restful CRUD function
  * *Create (post):*
   curl -i -X POST "localhost:25545/api/stocks/Create" \
   -H "Content-Type: application/json" \
@@ -95,9 +95,9 @@
 
     it will create apple.price is 1.99.the quantiy is 10
 * *Read (get):*
-curl -i "localhost:25545/api/stocks?name=apple"
+   curl -i "localhost:25545/api/stocks?name=apple"
 
-it will get the stock name apple
+   it will get the stock name apple
 * *Update (put):*
   curl -i -X PUT "localhost:25545/api/stocks/apple" \
   -H "Content-Type: application/json" \
@@ -107,4 +107,4 @@ it will get the stock name apple
 * *Delete (Delete):*
  curl -i -X DELETE "localhost:25545/api/stocks/apple"
 
-it will delete the stock name apple
+   it will delete the stock name apple
