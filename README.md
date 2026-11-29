@@ -40,11 +40,13 @@
     2. Enter your desired Name (username) and Password.
     3. Click the *"Create Account"* button.
     4. Once successful, you will be redirected to the Login page.
+       
        ##if the username is already taken, it will show the error message to let user to pick another username##
 * *How to Login:*
     1. Navigate to http://localhost:25545/.
     2. *Local Login:* Enter your Name (username) and Password. Click the *"Login"* button.
     3. *OAuth Login:* Click the *"Continue with Google"* button to login using your Google account.
+       
        ##if user used a non-registered account, it will show the error message 'Username not found; please register first！'##
        ##if user typed a wrong password for the account, it will show the error message 'Incorrect password, please try again!'##
 * *How to Logout:*
