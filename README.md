@@ -89,18 +89,22 @@
      
  ### 4.4 Restful CRUD function
  * *Create (post):*
-curl -i -X POST "localhost:25545/api/stocks/Create" \
+  curl -i -X POST "localhost:25545/api/stocks/Create" \
   -H "Content-Type: application/json" \
   -d '{"name":"apple","price":1.99,"quantity":10}'
-   it will create apple.price is 1.99.the quantiy is 10
+
+    it will create apple.price is 1.99.the quantiy is 10
 * *Read (get):*
 curl -i "localhost:25545/api/stocks?name=apple"
+
 it will get the stock name apple
 * *Update (put):*
   curl -i -X PUT "localhost:25545/api/stocks/apple" \
   -H "Content-Type: application/json" \
   -d '{"price":2.49,"quantity":25}'
-  it will update apple price to 2.49.quantity to 25
+
+   it will update apple price to 2.49.quantity to 25
 * *Delete (Delete):*
-  curl -i -X DELETE "localhost:25545/api/stocks/apple"
+ curl -i -X DELETE "localhost:25545/api/stocks/apple"
+
 it will delete the stock name apple
