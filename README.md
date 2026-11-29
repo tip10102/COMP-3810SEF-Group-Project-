@@ -85,4 +85,22 @@
     1. View Users: Displays the total user count along with each user's name, email, and the current role ('admin' or 'staff').
     2. Update Role: Select a new role ('admin' or 'staff') from the dropdown menu next to the user and click *"Save"*.
     3. Delete User: Click the red *"Delete"* button to remove a user account.
-    
+
+     
+ ### 4.4 Restful CRUD function
+ * *Create (post):*
+curl -i -X POST "localhost:25545/api/stocks/Create" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"apple","price":1.99,"quantity":10}'
+   it will create apple.price is 1.99.the quantiy is 10
+* *Read (get):*
+curl -i "localhost:25545/api/stocks?name=apple"
+it will get the stock name apple
+* *Update (put):*
+  curl -i -X PUT "localhost:25545/api/stocks/apple" \
+  -H "Content-Type: application/json" \
+  -d '{"price":2.49,"quantity":25}'
+  it will update apple price to 2.49.quantity to 25
+* *Delete (Delete):*
+  curl -i -X DELETE "localhost:25545/api/stocks/apple"
+it will delete the stock name apple
