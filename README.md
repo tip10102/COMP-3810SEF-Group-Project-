@@ -8,8 +8,8 @@
 * *Group No.:* G080
 * *Group Members & Workload Division:*
     * Jason (14461208) - Auth & OAuth
-    * Stephen ([SID]) - README & Documentation
-    * Lucas ([SID]) - CRUD Web Pages
+    * Stephen (13600196) - README & Documentation
+    * Lucas (14360108) - CRUD Web Pages
     * Hanson (13329470) - CRUD Web Pages
     * Leon ([14294174]) - RESTful API & CURL Testing
     * Shing (14447030) - optimize codebase & database Dev
