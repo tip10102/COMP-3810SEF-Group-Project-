@@ -8,7 +8,7 @@
 * *Group No.:* G080
 * *Group Members & Workload Division:*
     * Chow Chin Lok (14461208) - Auth & OAuth
-    * Stephen (13600196) - README & Documentation
+    * Tam Chun Ho (13600196) - README & Documentation
     * Zeng Chun Shing (14360108) - CRUD Web Pages
     * Lai Hon San (13329470) - CRUD Web Pages
     * Guo Yu Hui ([14294174]) - RESTful API & CURL Testing
