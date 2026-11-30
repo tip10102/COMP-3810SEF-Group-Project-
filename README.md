@@ -7,7 +7,7 @@
 ## 2. Group Info
 * *Group No.:* G080
 * *Group Members & Workload Division:*
-    * Jason (14461208) - Auth & OAuth
+    * Chow Chin Lok (14461208) - Auth & OAuth
     * Stephen (13600196) - README & Documentation
     * Lucas (14360108) - CRUD Web Pages
     * Lai Hon San (13329470) - CRUD Web Pages
