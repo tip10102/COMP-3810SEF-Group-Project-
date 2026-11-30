@@ -10,7 +10,7 @@
     * Jason (14461208) - Auth & OAuth
     * Stephen (13600196) - README & Documentation
     * Lucas (14360108) - CRUD Web Pages
-    * Hanson (13329470) - CRUD Web Pages
+    * Lai Hon San (13329470) - CRUD Web Pages
     * Leon ([14294174]) - RESTful API & CURL Testing
     * Shing (14447030) - optimize codebase & database Dev
 ## 3. Project File Intro
