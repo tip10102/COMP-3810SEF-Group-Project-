@@ -9,10 +9,10 @@
 * *Group Members & Workload Division:*
     * Chow Chin Lok (14461208) - Auth & OAuth
     * Stephen (13600196) - README & Documentation
-    * Lucas (14360108) - CRUD Web Pages
+    * Zeng Chun Shing (14360108) - CRUD Web Pages
     * Lai Hon San (13329470) - CRUD Web Pages
-    * Leon ([14294174]) - RESTful API & CURL Testing
-    * Shing (14447030) - optimize codebase & database Dev
+    * Guo Yu Hui ([14294174]) - RESTful API & CURL Testing
+    * Yip Chin Shing (14447030) - optimize codebase & database Dev
 ## 3. Project File Intro
 * *server.js*: The main entry point of the application. It sets up the Express server, connects to MongoDB, configures middleware (session, passport), and defines all the routes.
 * *package.json*: Lists all the dependencies required to run this project (Express, Mongoose, EJS, Passport, bcryptjs, multer, etc.).
